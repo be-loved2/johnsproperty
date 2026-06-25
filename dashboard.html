@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buyer Dashboard – John Homes Property</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- QR Code library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+<div class="brand-strip">Official Property Registry &amp; Verification Portal &nbsp;·&nbsp; <strong>San Diego Real Estate Services</strong></div>
+
+<nav>
+  <a class="nav-brand" href="index.html">
+    <div class="logo-icon">🏡</div>
+    <div class="nav-brand-stack">
+      <span>John Homes <em>Property</em></span>
+      <span class="brand-sub">San Diego Real Estate Services</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="verify.html">Verify Property</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="dashboard">
+
+  <!-- HEADER -->
+  <div class="dash-header fade-up">
+    <div class="dash-header-left">
+      <h1>📑 Buyer Dashboard</h1>
+      <p>Property Record · Verification ID: <strong style="color:var(--gold)">JHP-TX-77479-TWH-2026</strong></p>
+    </div>
+    <div class="status-badge">✅ Verified Record</div>
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="dash-actions fade-up delay-1">
+    <a href="certificate.html" class="action-btn action-primary">🏆 View Certificate</a>
+    <button class="action-btn action-outline" onclick="window.print()">🖨️ Print Record</button>
+    <button class="action-btn action-gold" onclick="generatePDF()">⬇️ Download PDF</button>
+    <a href="verify.html" class="action-btn action-outline">🔄 New Verification</a>
+  </div>
+
+  <!-- PHOTO GALLERY -->
+  <div class="gallery-grid fade-up delay-1">
+    <div class="gallery-main">
+      <img class="gallery-img" src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=900&q=80" alt="Luxury Apartment Exterior" onclick="openLightbox(this.src, 'Building Exterior — 2299 Lone Star Dr, Sugar Land, TX')" />
+    </div>
+    <div class="gallery-thumb">
+      <img class="gallery-img" src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=500&q=80" alt="Living Room" onclick="openLightbox(this.src, 'Living Area — Unit 315')" />
+    </div>
+    <div class="gallery-thumb gallery-more" onclick="openLightbox('https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=900&q=80', 'Kitchen — Unit 315')">
+      <img class="gallery-img" src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=500&q=80" alt="Kitchen" />
+    </div>
+  </div>
+  <div style="display:flex; gap:10px; margin-bottom: 32px; overflow-x:auto;">
+    <img class="gallery-img" style="width:110px;height:80px;border-radius:8px;flex-shrink:0;" src="https://images.unsplash.com/photo-1556020685-ae41abfc9365?w=300&q=80" alt="Bedroom" onclick="openLightbox('https://images.unsplash.com/photo-1556020685-ae41abfc9365?w=900&q=80', 'Primary Bedroom — Unit 315')" />
+    <img class="gallery-img" style="width:110px;height:80px;border-radius:8px;flex-shrink:0;" src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=300&q=80" alt="Bathroom" onclick="openLightbox('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=900&q=80', 'Bathroom — Unit 315')" />
+    <img class="gallery-img" style="width:110px;height:80px;border-radius:8px;flex-shrink:0;" src="https://images.unsplash.com/photo-1502672023488-70e25813eb80?w=300&q=80" alt="Balcony View" onclick="openLightbox('https://images.unsplash.com/photo-1502672023488-70e25813eb80?w=900&q=80', 'Balcony View — Unit 315')" />
+    <img class="gallery-img" style="width:110px;height:80px;border-radius:8px;flex-shrink:0;" src="https://images.unsplash.com/photo-1571055107559-3e67626fa8be?w=300&q=80" alt="Building Lobby" onclick="openLightbox('https://images.unsplash.com/photo-1571055107559-3e67626fa8be?w=900&q=80', 'Lobby — 2299 Lone Star Dr')" />
+  </div>
+
+  <!-- INFO GRID -->
+  <div class="info-grid">
+
+    <!-- LEFT COLUMN -->
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+
+      <!-- Property Details -->
+      <div class="info-card fade-up delay-2">
+        <h2>🏠 Property &amp; Record Details</h2>
+        <div class="icon-card-grid">
+          <div class="icon-card">
+            <div class="ic-icon">🏢</div>
+            <div><div class="ic-label">Property Type</div><div class="ic-value">Luxury Apartment</div></div>
+          </div>
+          <div class="icon-card">
+            <div class="ic-icon">📍</div>
+            <div><div class="ic-label">Property Address</div><div class="ic-value">2299 Lone Star Dr Apt 315<br>Sugar Land, TX 77479, USA</div></div>
+          </div>
+          <div class="icon-card">
+            <div class="ic-icon">🔖</div>
+            <div><div class="ic-label">Registry Number</div><div class="ic-value">TX-REA-77479-315</div></div>
+          </div>
+          <div class="icon-card">
+            <div class="ic-icon">🏆</div>
+            <div><div class="ic-label">Certificate Serial</div><div class="ic-value">JHP-2026-000315</div></div>
+          </div>
+          <div class="icon-card">
+            <div class="ic-icon">📅</div>
+            <div><div class="ic-label">Date Issued</div><div class="ic-value">June 25, 2026</div></div>
+          </div>
+          <div class="icon-card">
+            <div class="ic-icon">🔐</div>
+            <div><div class="ic-label">Verification ID</div><div class="ic-value" style="font-family:'Courier New',monospace; color:var(--sky); font-size:0.92rem;">JHP-TX-77479-TWH-2026</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Summary -->
+      <div class="info-card fade-up delay-2">
+        <h2>💳 Payment Summary</h2>
+        <div class="payment-bars">
+          <div class="bar-row">
+            <div class="bar-label">
+              <span>Amount Paid</span>
+              <span>$210,000</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" id="paidBar" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">
+              <span>Total Property Value</span>
+              <span>$215,000</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:100%; background: linear-gradient(90deg, #e1e5ec, #aab)"></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 20px; text-align: center;">
+          <div style="background: var(--light); border-radius: 10px; padding: 16px;">
+            <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--gray); margin-bottom: 6px;">Total Value</div>
+            <div style="font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--navy);">$215,000</div>
+          </div>
+          <div style="background: rgba(30,158,90,0.07); border-radius: 10px; padding: 16px; border: 1px solid rgba(30,158,90,0.2);">
+            <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--gray); margin-bottom: 6px;">Amount Paid</div>
+            <div style="font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--success);">$210,000</div>
+          </div>
+          <div style="background: rgba(231,76,60,0.07); border-radius: 10px; padding: 16px; border: 1px solid rgba(231,76,60,0.2);">
+            <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--gray); margin-bottom: 6px;">Outstanding</div>
+            <div style="font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: #e74c3c;">$5,000</div>
+          </div>
+        </div>
+
+        <div class="balance-chip">
+          <span>⚠️ Outstanding Balance</span>
+          <strong>$5,000 due for full ownership transfer</strong>
+        </div>
+      </div>
+
+      <!-- Ownership Status -->
+      <div class="info-card fade-up delay-3">
+        <h2>📋 Ownership Status</h2>
+        <div style="background: linear-gradient(135deg, rgba(202,162,74,0.1), rgba(11,44,77,0.06)); border: 1.5px solid rgba(202,162,74,0.3); border-radius: 12px; padding: 20px 24px;">
+          <div style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold); margin-bottom: 10px;">Current Status</div>
+          <div style="font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--navy); font-weight: 600; margin-bottom: 12px;">
+            🕐 Conditional Ownership – Pending Final Payment
+          </div>
+          <p style="font-size: 0.88rem; color: var(--gray); line-height: 1.7;">
+            Mr. Thomas Walter Harger holds conditional ownership of this property. Full legal title transfer will be completed upon receipt of the outstanding balance of <strong style="color: #e74c3c;">$5,000</strong>. All property rights are currently protected under this conditional agreement dated June 25, 2026.
+          </p>
+          <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <span style="background: rgba(30,158,90,0.1); border: 1px solid rgba(30,158,90,0.3); color: var(--success); padding: 4px 12px; border-radius: 100px; font-size: 0.78rem; font-weight: 600;">✅ Record Verified</span>
+            <span style="background: rgba(202,162,74,0.12); border: 1px solid rgba(202,162,74,0.35); color: var(--gold); padding: 4px 12px; border-radius: 100px; font-size: 0.78rem; font-weight: 600;">📅 Issued June 25, 2026</span>
+            <span style="background: rgba(11,44,77,0.07); border: 1px solid rgba(11,44,77,0.2); color: var(--navy); padding: 4px 12px; border-radius: 100px; font-size: 0.78rem; font-weight: 600;">🔖 TX-REA-77479-315</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verification Badges -->
+      <div class="info-card fade-up delay-3">
+        <h2>🛡️ Verification Badges</h2>
+        <div class="verify-badges-grid">
+          <div class="verify-badge-item"><div class="vb-check">✓</div><div class="vb-text">Verified Property Record</div></div>
+          <div class="verify-badge-item"><div class="vb-check">✓</div><div class="vb-text">County Registry Verified</div></div>
+          <div class="verify-badge-item"><div class="vb-check">✓</div><div class="vb-text">Secure SSL Connection</div></div>
+          <div class="verify-badge-item"><div class="vb-check">✓</div><div class="vb-text">Official Property Documentation</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- BUYER PROFILE CARD -->
+      <div class="profile-card fade-up delay-2">
+        <div class="profile-avatar">TWH</div>
+        <div class="profile-name">Thomas Walter Harger</div>
+        <div class="verified-pill">✓ Verified Property Owner</div>
+        <div class="profile-meta">
+          <div>
+            <div class="pm-label">Registry No.</div>
+            <div class="pm-value">77479-315</div>
+          </div>
+          <div>
+            <div class="pm-label">Status</div>
+            <div class="pm-value">Conditional</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QR Code -->
+      <div class="qr-card fade-up delay-2">
+        <h3>📱 QR Verification Code</h3>
+        <div id="qrcode"></div>
+        <div class="qr-id">JHP-TX-77479-TWH-2026</div>
+        <p style="font-size: 0.78rem; color: var(--gray); margin-top: 10px;">Scan to verify this property record on any device</p>
+      </div>
+
+      <!-- Documents -->
+      <div class="docs-card fade-up delay-3">
+        <h3>📁 Property Documents</h3>
+        <a href="#" class="doc-link" onclick="downloadDoc('purchase-agreement'); return false;">
+          <div class="doc-icon doc-pdf">📄</div>
+          <div>
+            <div style="font-weight: 600; font-size: 0.88rem;">Purchase Agreement</div>
+            <div style="font-size: 0.75rem; color: var(--gray);">PDF · 2.1 MB</div>
+          </div>
+          <span style="margin-left: auto; font-size: 0.8rem; color: var(--sky);">⬇</span>
+        </a>
+        <a href="#" class="doc-link" onclick="downloadDoc('verification-record'); return false;">
+          <div class="doc-icon doc-rec">📋</div>
+          <div>
+            <div style="font-weight: 600; font-size: 0.88rem;">Property Verification Record</div>
+            <div style="font-size: 0.75rem; color: var(--gray);">PDF · 0.9 MB</div>
+          </div>
+          <span style="margin-left: auto; font-size: 0.8rem; color: var(--sky);">⬇</span>
+        </a>
+        <a href="certificate.html" class="doc-link">
+          <div class="doc-icon doc-cert">🏆</div>
+          <div>
+            <div style="font-weight: 600; font-size: 0.88rem;">Ownership Certificate</div>
+            <div style="font-size: 0.75rem; color: var(--gray);">HTML · Printable</div>
+          </div>
+          <span style="margin-left: auto; font-size: 0.8rem; color: var(--sky);">→</span>
+        </a>
+      </div>
+
+      <!-- Certificate Preview -->
+      <div class="cert-preview-card fade-up delay-3">
+        <div class="cert-preview-thumb">
+          <div class="cpt-seal">🏆</div>
+          <div class="cpt-title">Certificate of Ownership</div>
+          <div class="cpt-sub">JHP-2026-000315</div>
+        </div>
+        <a href="certificate.html" class="action-btn action-primary" style="width:100%; min-width:0;">View Full Certificate</a>
+      </div>
+
+      <!-- Agent Contact -->
+      <div class="info-card fade-up delay-3" style="padding: 24px;">
+        <h2 style="font-size: 1rem; margin-bottom: 16px; padding-bottom: 12px;">🤝 Your Agent</h2>
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <div style="width: 48px; height: 48px; background: linear-gradient(135deg, var(--gold), #8d6f2f); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--navy); font-size: 18px; font-weight:700; flex-shrink: 0;">JM</div>
+          <div>
+            <div style="font-weight: 600; color: var(--navy);">John Martinez</div>
+            <div style="font-size: 0.8rem; color: var(--gray);">Senior Property Agent</div>
+            <div style="font-size: 0.8rem; color: var(--sky); margin-top: 2px;">(619) 555-0192</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GOOGLE MAPS -->
+  <div class="map-card fade-up delay-3">
+    <div class="map-card-header" style="justify-content: space-between;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size: 20px;">📍</span>
+        <h2>2299 Lone Star Dr Apt 315, Sugar Land, TX 77479</h2>
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=2299+Lone+Star+Dr+Apt+315,+Sugar+Land,+TX+77479" target="_blank" rel="noopener" class="action-btn action-outline" style="min-width:0; padding:10px 18px; font-size:0.82rem;">🗺️ Open in Google Maps</a>
+    </div>
+    <iframe
+      src="https://www.google.com/maps?q=2299+Lone+Star+Dr+Apt+315,+Sugar+Land,+TX+77479&output=embed"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="2299 Lone Star Dr Apt 315, Sugar Land, TX 77479"
+    ></iframe>
+  </div>
+
+  <!-- PROPERTY FEATURES -->
+  <div class="info-card fade-up delay-3" style="margin-bottom: 24px;">
+    <h2>🏡 Property Features</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px;">
+      <div style="text-align: center; padding: 16px; background: var(--light); border-radius: 10px;">
+        <div style="font-size: 24px; margin-bottom: 6px;">🛏️</div>
+        <div style="font-weight: 700; font-size: 1.2rem; color: var(--navy);">2</div>
+        <div style="font-size: 0.8rem; color: var(--gray);">Bedrooms</div>
+      </div>
+      <div style="text-align: center; padding: 16px; background: var(--light); border-radius: 10px;">
+        <div style="font-size: 24px; margin-bottom: 6px;">🚿</div>
+        <div style="font-weight: 700; font-size: 1.2rem; color: var(--navy);">2</div>
+        <div style="font-size: 0.8rem; color: var(--gray);">Bathrooms</div>
+      </div>
+      <div style="text-align: center; padding: 16px; background: var(--light); border-radius: 10px;">
+        <div style="font-size: 24px; margin-bottom: 6px;">📐</div>
+        <div style="font-weight: 700; font-size: 1.2rem; color: var(--navy);">1,260</div>
+        <div style="font-size: 0.8rem; color: var(--gray);">Sq Ft</div>
+      </div>
+      <div style="text-align: center; padding: 16px; background: var(--light); border-radius: 10px;">
+        <div style="font-size: 24px; margin-bottom: 6px;">🏢</div>
+        <div style="font-weight: 700; font-size: 1.2rem; color: var(--navy);">3rd</div>
+        <div style="font-size: 0.8rem; color: var(--gray);">Floor / Unit 315</div>
+      </div>
+      <div style="text-align: center; padding: 16px; background: var(--light); border-radius: 10px;">
+        <div style="font-size: 24px; margin-bottom: 6px;">🚗</div>
+        <div style="font-weight: 700; font-size: 1.2rem; color: var(--navy);">1</div>
+        <div style="font-size: 0.8rem; color: var(--gray);">Reserved Parking</div>
+      </div>
+      <div style="text-align: center; padding: 16px; background: var(--light); border-radius: 10px;">
+        <div style="font-size: 24px; margin-bottom: 6px;">📅</div>
+        <div style="font-weight: 700; font-size: 1.2rem; color: var(--navy);">2019</div>
+        <div style="font-size: 0.8rem; color: var(--gray);">Year Built</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAYMENT / OUTSTANDING BALANCE SECTION -->
+  <div class="info-card fade-up delay-3" style="margin-bottom: 24px;">
+    <h2>💰 Outstanding Balance &amp; Payment Options</h2>
+    <div class="balance-chip" style="margin-top:0; margin-bottom: 8px;">
+      <span>⚠️ Remaining Balance Due</span>
+      <strong>$5,000</strong>
+    </div>
+    <p style="font-size: 0.88rem; color: var(--gray); margin: 14px 0 4px;">
+      Final ownership transfer for this property is pending receipt of the remaining balance. For your security, John Homes Property does not collect payments directly through this portal. Choose a method below and our office will provide verified payment instructions.
+    </p>
+    <div class="payment-grid">
+      <div class="payment-card">
+        <div class="pc-icon">🏦</div>
+        <h4>Bank Transfer</h4>
+        <p>Wire or ACH transfer arranged directly with our escrow officer.</p>
+        <a href="mailto:verification@johnhomesproperty.com?subject=Bank%20Transfer%20Request%20-%20JHP-TX-77479-TWH-2026" class="pc-btn">Request Instructions</a>
+      </div>
+      <div class="payment-card">
+        <div class="pc-icon">💳</div>
+        <h4>Card Payment</h4>
+        <p>Secure card payment processed through our title company's payment terminal.</p>
+        <a href="mailto:verification@johnhomesproperty.com?subject=Card%20Payment%20Request%20-%20JHP-TX-77479-TWH-2026" class="pc-btn">Request Instructions</a>
+      </div>
+      <div class="payment-card">
+        <div class="pc-icon">📑</div>
+        <h4>Cashier's Check / Escrow</h4>
+        <p>Deliver a cashier's check or certified funds through your title/escrow company.</p>
+        <a href="tel:+16195550192" class="pc-btn">Call Our Office</a>
+      </div>
+    </div>
+    <div class="payment-note">
+      <span class="pn-icon">🔒</span>
+      <span>For your protection, never send funds based on instructions received by text, email, or chat that aren't confirmed by phone with our office at <strong>(619) 555-0192</strong>. We will never ask you to pay via gift cards or cryptocurrency.</span>
+    </div>
+  </div>
+
+</div><!-- end .dashboard -->
+
+<!-- LIGHTBOX -->
+<div class="lightbox-overlay" id="lightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox(event)">✕</button>
+  <img id="lightboxImg" src="" alt="Property photo enlarged" />
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<footer>
+  <div class="footer-bottom" style="border-top: none; padding-top: 0; flex-wrap: wrap; gap: 8px;">
+    <span>© 2026 John Homes Property — San Diego, CA · CA DRE #02198745</span>
+    <span style="color: rgba(255,255,255,0.45);">Record ID: JHP-TX-77479-TWH-2026 · <a href="mailto:verification@johnhomesproperty.com" style="color: var(--gold); text-decoration:none;">verification@johnhomesproperty.com</a></span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  // Generate QR Code
+  window.addEventListener('DOMContentLoaded', function() {
+    const verifyURL = window.location.origin + '/verify.html?id=JHP-TX-77479-TWH-2026';
+    new QRCode(document.getElementById('qrcode'), {
+      text: verifyURL,
+      width: 160,
+      height: 160,
+      colorDark: '#0B2C4D',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+    // Animate payment bar (210000 / 215000 = 97.7%)
+    setTimeout(() => {
+      document.getElementById('paidBar').style.width = '97.7%';
+    }, 400);
+  });
+
+  function downloadDoc(type) {
+    const labels = {
+      'purchase-agreement': 'Purchase_Agreement_JHP-TX-77479-TWH-2026.pdf',
+      'verification-record': 'Verification_Record_JHP-TX-77479-TWH-2026.pdf'
+    };
+    const content = `JOHN HOMES PROPERTY\nSan Diego Real Estate Services\nOfficial Property Registry & Verification Portal\nCA DRE #02198745\n\n${type.replace('-',' ').toUpperCase()}\n\nBuyer: Thomas Walter Harger\nProperty: 2299 Lone Star Dr Apt 315, Sugar Land, TX 77479, USA\nProperty Type: Luxury Apartment\nRegistry Number: TX-REA-77479-315\nCertificate Serial: JHP-2026-000315\nVerification ID: JHP-TX-77479-TWH-2026\nDate Issued: June 25, 2026\nTotal Property Value: $215,000\nAmount Paid: $210,000\nOutstanding Balance: $5,000\nOwnership Status: Conditional Ownership – Pending Final Payment\n\nThis document is for verification purposes only.\n© 2026 John Homes Property`;
+    const blob = new Blob([content], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = labels[type] || type + '.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function generatePDF() {
+    window.print();
+  }
+
+  // Lightbox
+  function openLightbox(src, caption) {
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightboxCaption').textContent = caption || '';
+    document.getElementById('lightbox').classList.add('active');
+  }
+  function closeLightbox(e) {
+    if (e && e.target && e.target.id === 'lightboxImg') return;
+    document.getElementById('lightbox').classList.remove('active');
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>
+</body>
+</html>

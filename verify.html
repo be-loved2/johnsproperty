@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verify Property – John Homes Property</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="brand-strip">Official Property Registry &amp; Verification Portal &nbsp;·&nbsp; <strong>San Diego Real Estate Services</strong></div>
+
+<nav>
+  <a class="nav-brand" href="index.html">
+    <div class="logo-icon">🏡</div>
+    <div class="nav-brand-stack">
+      <span>John Homes <em>Property</em></span>
+      <span class="brand-sub">San Diego Real Estate Services</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="verify.html" class="active">Verify Property</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="verify-section">
+  <div class="verify-card fade-up">
+    <div class="verify-icon">🔍</div>
+    <h1>Property Verification</h1>
+    <p>Enter your unique Property Verification ID to access your buyer dashboard and property records.</p>
+
+    <div class="input-wrap">
+      <input
+        type="text"
+        id="verifyInput"
+        placeholder="e.g. JHP-TX-77479-TWH-2026"
+        maxlength="24"
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </div>
+    <p class="error-msg" id="errorMsg">❌ Verification ID not found.</p>
+
+    <button class="verify-btn" onclick="verifyProperty()">
+      🔐 Verify Now
+    </button>
+
+    <div class="hint-box" onclick="fillDemo()">
+      💡 <strong>Demo:</strong> Click here to auto-fill the sample ID &nbsp;→&nbsp; <code>JHP-TX-77479-TWH-2026</code>
+    </div>
+
+    <div style="margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border);">
+      <p style="font-size: 0.8rem; color: var(--gray); text-align: center;">
+        🔒 This portal is secured with 256-bit SSL encryption.<br>
+        All verification records are protected under California Civil Code § 1798.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-bottom" style="border-top: none; padding-top: 0; flex-wrap: wrap; gap: 8px;">
+    <span>© 2026 John Homes Property — San Diego, CA</span>
+    <span><a href="mailto:verification@johnhomesproperty.com" style="color: var(--gold); text-decoration: none;">verification@johnhomesproperty.com</a> · Mon–Fri 9AM–5PM · CA DRE #02198745</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  function fillDemo() {
+    document.getElementById('verifyInput').value = 'JHP-TX-77479-TWH-2026';
+    document.getElementById('errorMsg').style.display = 'none';
+    document.getElementById('verifyInput').focus();
+  }
+
+  document.getElementById('verifyInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') verifyProperty();
+  });
+
+  function verifyProperty() {
+    const input = document.getElementById('verifyInput').value.trim().toUpperCase();
+    const errorMsg = document.getElementById('errorMsg');
+    if (input === 'JHP-TX-77479-TWH-2026') {
+      sessionStorage.setItem('verified', '1');
+      window.location.href = 'dashboard.html';
+    } else {
+      errorMsg.style.display = 'block';
+      document.getElementById('verifyInput').style.borderColor = '#e74c3c';
+      setTimeout(() => {
+        document.getElementById('verifyInput').style.borderColor = '';
+      }, 2000);
+    }
+  }
+</script>
+</body>
+</html>

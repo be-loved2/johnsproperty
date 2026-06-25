@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ownership Certificate – John Homes Property</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="brand-strip">Official Property Registry &amp; Verification Portal &nbsp;·&nbsp; <strong>San Diego Real Estate Services</strong></div>
+
+<nav>
+  <a class="nav-brand" href="index.html">
+    <div class="logo-icon">🏡</div>
+    <div class="nav-brand-stack">
+      <span>John Homes <em>Property</em></span>
+      <span class="brand-sub">San Diego Real Estate Services</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="verify.html">Verify Property</a></li>
+  </ul>
+</nav>
+
+<div class="cert-page">
+
+  <!-- CONTROLS -->
+  <div class="cert-controls fade-up">
+    <button class="action-btn action-primary" onclick="window.print()" style="min-width:0;">🖨️ Print Certificate</button>
+    <button class="action-btn action-outline" onclick="downloadCert()" style="min-width:0;">⬇️ Download</button>
+    <a href="dashboard.html" class="action-btn action-outline" style="min-width:0;">← Back to Dashboard</a>
+  </div>
+
+  <!-- CERTIFICATE -->
+  <div class="certificate fade-up delay-1" id="certificate">
+    <div class="cert-border"></div>
+    <div class="cert-corner tl"></div>
+    <div class="cert-corner tr"></div>
+    <div class="cert-corner bl"></div>
+    <div class="cert-corner br"></div>
+
+    <!-- HEADER -->
+    <div class="cert-header">
+      <span class="cert-logo-text">John Homes Property</span>
+      <div class="cert-title">Certificate of<br>Property Ownership</div>
+      <div class="cert-subtitle">San Diego Real Estate Services · Official Registry Record</div>
+    </div>
+
+    <div class="cert-divider"><span>⭐</span></div>
+
+    <!-- BODY -->
+    <div class="cert-body">
+      <p class="cert-certifies">This certifies that</p>
+      <div class="cert-name">Thomas Walter Harger</div>
+      <p class="cert-certifies">has acquired verified ownership rights to the property located at</p>
+      <div style="text-align: center; font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--navy); font-weight: 600; margin: 12px 0 24px;">
+        2299 Lone Star Dr Apt 315, Sugar Land, TX 77479, USA
+      </div>
+
+      <div class="cert-details">
+        <div class="cert-field">
+          <label>Buyer Full Name</label>
+          <span>Thomas Walter Harger</span>
+        </div>
+        <div class="cert-field">
+          <label>Property Address</label>
+          <span>2299 Lone Star Dr Apt 315, Sugar Land, TX 77479, USA</span>
+        </div>
+        <div class="cert-field">
+          <label>Property Type</label>
+          <span>Luxury Apartment</span>
+        </div>
+        <div class="cert-field">
+          <label>Total Property Value</label>
+          <span>$215,000.00</span>
+        </div>
+        <div class="cert-field">
+          <label>Amount Paid</label>
+          <span style="color: var(--success);">$210,000.00</span>
+        </div>
+        <div class="cert-field">
+          <label>Outstanding Balance</label>
+          <span style="color: #c0392b;">$5,000.00</span>
+        </div>
+        <div class="cert-field">
+          <label>Registry Number</label>
+          <span>TX-REA-77479-315</span>
+        </div>
+        <div class="cert-field">
+          <label>Certificate Serial</label>
+          <span>JHP-2026-000315</span>
+        </div>
+        <div class="cert-field">
+          <label>Date Issued</label>
+          <span>June 25, 2026</span>
+        </div>
+        <div class="cert-field">
+          <label>Verification ID</label>
+          <span style="font-family:'Courier New',monospace;">JHP-TX-77479-TWH-2026</span>
+        </div>
+      </div>
+
+      <div class="cert-status">
+        🕐 Conditional Ownership – Pending Final Payment of $5,000
+      </div>
+
+      <div style="background: rgba(202,162,74,0.07); border: 1px dashed rgba(202,162,74,0.35); border-radius: 10px; padding: 16px 20px; font-size: 0.82rem; color: var(--gray); text-align: center; margin-bottom: 24px; line-height: 1.7;">
+        This certificate is issued pursuant to the property purchase agreement executed between John Homes Property and the above-named buyer. Full title transfer shall be completed upon clearance of all outstanding balances. This document reflects the official registry record held by John Homes Property for the referenced parcel.
+      </div>
+    </div>
+
+    <div class="cert-divider"><span>◆</span></div>
+
+    <!-- SIGNATURES -->
+    <div class="cert-footer">
+      <div class="cert-sig">
+        <div class="sig-line"></div>
+        <span class="sig-name">John Martinez</span>
+        <span class="sig-title">Property Agent</span>
+      </div>
+      <div class="cert-sig">
+        <div class="sig-line"></div>
+        <span class="sig-name">Sarah Chen, Esq.</span>
+        <span class="sig-title">Legal Counsel</span>
+      </div>
+      <div class="cert-sig">
+        <div class="sig-line"></div>
+        <span class="sig-name">Michael Torres</span>
+        <span class="sig-title">Registry Director</span>
+      </div>
+    </div>
+
+    <!-- BOTTOM ID BAR -->
+    <div class="cert-id-bar">
+      VERIFICATION ID: JHP-TX-77479-TWH-2026 &nbsp;·&nbsp; REGISTRY NO: TX-REA-77479-315 &nbsp;·&nbsp; CERT. SERIAL: JHP-2026-000315 &nbsp;·&nbsp; ISSUED: 06/25/2026
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-bottom" style="border-top: none; padding-top: 0; flex-wrap: wrap; gap: 8px;">
+    <span>© 2026 John Homes Property — San Diego, CA</span>
+    <span style="color: rgba(255,255,255,0.45);">Official Certificate — JHP-TX-77479-TWH-2026 · <a href="mailto:verification@johnhomesproperty.com" style="color: var(--gold); text-decoration:none;">verification@johnhomesproperty.com</a></span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  function downloadCert() {
+    const content = `
+JOHN HOMES PROPERTY
+San Diego Real Estate Services
+Official Property Registry & Verification Portal
+
+=====================================
+CERTIFICATE OF PROPERTY OWNERSHIP
+=====================================
+
+This certifies that:
+
+BUYER NAME:        Thomas Walter Harger
+PROPERTY:           2299 Lone Star Dr Apt 315, Sugar Land, TX 77479, USA
+PROPERTY TYPE:      Luxury Apartment
+
+PAYMENT SUMMARY:
+  Total Value:      $215,000.00
+  Amount Paid:      $210,000.00
+  Outstanding:      $5,000.00
+
+OWNERSHIP STATUS:
+  Conditional Ownership – Pending Final Payment
+
+REGISTRY NUMBER:    TX-REA-77479-315
+CERTIFICATE SERIAL: JHP-2026-000315
+DATE ISSUED:        June 25, 2026
+VERIFICATION ID:    JHP-TX-77479-TWH-2026
+
+=====================================
+AUTHORIZED SIGNATURES:
+  John Martinez – Property Agent
+  Sarah Chen, Esq. – Legal Counsel
+  Michael Torres – Registry Director
+=====================================
+
+This certificate is issued pursuant to the property purchase
+agreement executed between John Homes Property and the
+above-named buyer. Full title transfer shall be completed
+upon clearance of all outstanding balances.
+
+© 2026 John Homes Property — All Rights Reserved
+    `.trim();
+
+    const blob = new Blob([content], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Ownership_Certificate_JHP-TX-77479-TWH-2026.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+</script>
+</body>
+</html>
